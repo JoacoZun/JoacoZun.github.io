@@ -1091,7 +1091,15 @@ section,
 /*--------------------------------------------------------------
 # Contact Section
 --------------------------------------------------------------*/
+.contact .section-title {
+  padding-bottom: 30px;
+}
+
 .contact .info-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  border-radius: 12px;
   background-color: var(--surface-color);
   box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
   padding: 30px;
@@ -1104,7 +1112,7 @@ section,
 }
 
 .contact .info-item {
-  margin-bottom: 40px;
+  margin-bottom: 0;
 }
 
 .contact .info-item i {

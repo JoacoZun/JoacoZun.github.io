@@ -167,13 +167,16 @@ document.addEventListener("DOMContentLoaded", function () {
   let navmenulinks = document.querySelectorAll('.navmenu a');
 
   function navmenuScrollspy() {
+    // Al final de la página, la última sección es la activa aunque sea corta
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
     navmenulinks.forEach(navmenulink => {
       if (!navmenulink.hash) return;
 
       let section = document.querySelector(navmenulink.hash);
       if (!section) return;
 
-      let position = window.scrollY + 200;
+      let position = atBottom ? document.querySelector("#contact").offsetTop + 1 : window.scrollY + 200;
 
       if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
         document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
