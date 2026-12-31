@@ -212,6 +212,7 @@ h6 {
 }
 
 .header .header-toggle {
+  border: 0;
   color: var(--contrast-color);
   background-color: var(--accent-color);
   font-size: 22px;
@@ -716,7 +717,8 @@ section,
   height: 100%;
 }
 
-.skills-box h4 {
+.skills-box h3 {
+  font-size: 24px;
   margin-bottom: 15px;
   font-weight: 600;
 }
@@ -820,26 +822,28 @@ section,
   flex-wrap: wrap;
 }
 
-.portfolio-filters li {
+.portfolio-filters button {
   cursor: pointer;
   padding: 8px 16px;
   border-radius: 20px;
   background: #eee;
   transition: 0.3s;
   user-select: none;
+  border: 0;
 }
 
-.portfolio-filters li:hover {
+.portfolio-filters button:hover {
   background: #ddd;
 }
 
-.portfolio-filters li.filter-active {
+.portfolio-filters button.filter-active {
   background: #0d6efd;
   color: #fff;
 }
 
 /* GRID PRINCIPAL */
 .portfolio-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr); /* 🔥 3 columnas desktop */
   gap: 25px;
@@ -926,6 +930,7 @@ section,
   opacity: 0;
   transform: scale(0.9);
   pointer-events: none;
+  visibility: hidden;
   position: absolute;
 }
 

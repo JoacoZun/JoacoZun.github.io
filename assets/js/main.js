@@ -1,6 +1,8 @@
 (function() {
   "use strict";
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /**
    * Header toggle
    */
@@ -10,6 +12,7 @@
     document.querySelector('#header').classList.toggle('header-show');
     headerToggleBtn.classList.toggle('bi-list');
     headerToggleBtn.classList.toggle('bi-x');
+    headerToggleBtn.setAttribute('aria-expanded', document.querySelector('#header').classList.contains('header-show'));
   }
 
   headerToggleBtn.addEventListener('click', headerToggle);
@@ -69,14 +72,18 @@
   }
 document.addEventListener("DOMContentLoaded", function () {
 
-  const filters = document.querySelectorAll(".portfolio-filters li");
+  const filters = document.querySelectorAll(".portfolio-filters button");
   const items = document.querySelectorAll(".portfolio-item");
 
   filters.forEach(btn => {
     btn.addEventListener("click", function () {
 
-      filters.forEach(f => f.classList.remove("filter-active"));
+      filters.forEach(f => {
+        f.classList.remove("filter-active");
+        f.setAttribute("aria-pressed", "false");
+      });
       this.classList.add("filter-active");
+      this.setAttribute("aria-pressed", "true");
 
       const value = this.getAttribute("data-filter");
 
@@ -110,6 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
    */
   function aosInit() {
     AOS.init({
+      disable: reducedMotion,
       duration: 600,
       easing: 'ease-in-out',
       once: true,
@@ -123,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function () {
    * Init typed.js
    */
   const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
+  if (selectTyped && !reducedMotion) {
     let typed_strings = selectTyped.getAttribute('data-typed-items');
     typed_strings = typed_strings.split(',');
 
@@ -135,113 +143,6 @@ document.addEventListener("DOMContentLoaded", function () {
       backDelay: 2000
     });
   }
-
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
-   * Animate the skills items on reveal
-   */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function() {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
-      }
-    });
-  });
-
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
-
-  /**
-   * =========================
-   * ISOTOPE FIX COMPLETO
-   * =========================
-   */
-  document.querySelectorAll('.isotope-layout, #portfolio').forEach(function(isotopeItem) {
-
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-
-    const container = isotopeItem.querySelector('.isotope-container');
-
-    if (!container) return;
-
-    imagesLoaded(container, function() {
-
-      initIsotope = new Isotope(container, {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
-
-    });
-
-    /**
-     * FILTERS FIX (CORRECTAMENTE CERRADO)
-     */
-    const filterButtons = isotopeItem.querySelectorAll('.isotope-filters li');
-
-    filterButtons.forEach(function(filterBtn) {
-      filterBtn.addEventListener('click', function() {
-
-        const active = isotopeItem.querySelector('.isotope-filters .filter-active');
-        if (active) active.classList.remove('filter-active');
-
-        this.classList.add('filter-active');
-
-        if (!initIsotope) return;
-
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-
-        setTimeout(() => {
-          if (typeof AOS !== "undefined") {
-            AOS.refresh();
-          }
-        }, 300);
-
-      });
-    });
-
-  }); // 👈 ESTE ERA EL CIERRE QUE TE FALTABA
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
 
   /**
    * Hash scroll fix
